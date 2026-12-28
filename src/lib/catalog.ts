@@ -510,29 +510,21 @@ export const products: SeedProduct[] = [
 export const LOGO_URL = "/logo.png";
 
 export const reviews: { name: string; date: string; text: string }[] = [
-  {
-    "name": "Destiny Durand",
-    "date": "Mar 26, 2023",
-    "text": "We had a wonderful experience with this farm. Pre-ordered some chicks and they arrived healthy."
-  },
+  // Copied word for word from https://www.facebook.com/hoggsheaven/reviews/ (100% recommend, 17 reviews).
+  // Facebook only serves the first few reviews without a browser, so the rest are not listed yet.
   {
     "name": "ZoovTxuj L Yaj",
     "date": "Mar 27, 2026",
-    "text": "The eggs came in today. All of them were in perfect shape. The packaging was careful."
+    "text": "Hello Mr Hoggs, the eggs came in today. All of them were in perfect shape. The packaging was amazing and eggs were large and had no detached air cells. I really appreciate you for making these available."
   },
   {
     "name": "Christine Nelson",
     "date": "May 31, 2025",
-    "text": "We bought a dozen Deathlayer eggs that were shipped. 10 of them hatched."
+    "text": "We bought a dozen Deathlayers eggs that was shipped. 10 of them hatched. They came very well packaged. Super happy and will definitely be buying other breeds they have."
   },
   {
     "name": "Diana Juarez",
     "date": "May 1, 2025",
-    "text": "I bought half a dozen Black Copper Marans after a recommendation. The eggs looked great."
-  },
-  {
-    "name": "Russell Goodlett",
-    "date": "Apr 29, 2025",
-    "text": "Purchased a dozen each of golden deathlayers and wheaten marans. About a 90 percent hatch."
+    "text": "I bought half a dozen BCM from Higgs after someone recommended them to me. She was super friendly and accessible. All 6 of my BCM hatched and are doing great. Would definitely buy again and recommend."
   }
 ];

@@ -70,7 +70,12 @@ function Home() {
         </div>
       </section>
       <section className="mt-12">
-        <h2 className="mb-4 text-4xl">Reviews</h2>
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-4xl">Reviews</h2>
+          <a className="font-semibold text-barn" href="https://www.facebook.com/hoggsheaven/reviews/" target="_blank" rel="noreferrer">
+            See all reviews on Facebook
+          </a>
+        </div>
         <div className="grid gap-3 md:grid-cols-3">
           {reviews.slice(0, 3).map((review) => (
             <article key={review.name} className="rounded-card border border-line bg-paper p-4">
