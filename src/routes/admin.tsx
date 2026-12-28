@@ -53,3 +53,6 @@ function Desk() {
     </div>
   );
 }
+
+// Redeploy marker: changes the admin chunk file name so a cached 404 on the previous name is bypassed.
+if (typeof globalThis !== "undefined") (globalThis as Record<string, unknown>).__hhAdminRevision = 4;

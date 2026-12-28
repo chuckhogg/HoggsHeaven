@@ -42,3 +42,7 @@ export function useCatalog() {
 
   return { products, settings, shipping, ready, error, reload };
 }
+
+// Redeploy marker: gives this chunk a new file name so a cached 404 on the previous name is bypassed.
+export const CATALOG_CHUNK_REVISION = 2;
+if (typeof globalThis !== "undefined") (globalThis as Record<string, unknown>).__hhCatalogChunk = CATALOG_CHUNK_REVISION;
