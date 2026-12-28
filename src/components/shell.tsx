@@ -7,7 +7,11 @@ import { cartCount, hydrateFarm, useFarm } from "@/lib/farm-store";
 const links = [
   { to: "/", label: "Home", exact: true },
   { to: "/shop", label: "Shop", exact: false },
+  { to: "/our-breeds", label: "Our Breeds", exact: true },
   { to: "/about", label: "About", exact: true },
+  { to: "/instructional-videos", label: "Instructional Videos", exact: true },
+  { to: "/events", label: "Events", exact: true },
+  { to: "/traveling-schedule", label: "Traveling Schedule", exact: true },
   { to: "/track", label: "Track order", exact: true },
   { to: "/admin", label: "Admin", exact: true },
 ] as const;
@@ -39,13 +43,13 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line bg-paper lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
-          <nav className="hidden items-center gap-5 md:flex">
+          <nav className="hidden items-center gap-4 lg:flex">
             {links.map((link) => {
               const active = link.exact ? path === link.to : path.startsWith(link.to);
               return (
@@ -65,7 +69,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
         </div>
         {open ? (
-          <nav className="flex flex-col gap-1 border-t border-line px-4 py-3 md:hidden">
+          <nav className="flex flex-col gap-1 border-t border-line px-4 py-3 lg:hidden">
             {links.map((link) => (
               <Link key={link.to} to={link.to} className="min-h-11 py-2 text-lg" onClick={() => setOpen(false)}>
                 {link.label}
@@ -95,6 +99,14 @@ export function Shell({ children }: { children: ReactNode }) {
             <strong>Shop</strong>
             <p className="mt-2 text-cream/80">
               <Link to="/shop" search={{ f: "all" }} className="text-gold">Hatching eggs and chicks</Link>
+              <br />
+              <Link to="/our-breeds" className="text-gold">Our Breeds</Link>
+              <br />
+              <Link to="/instructional-videos" className="text-gold">Instructional Videos</Link>
+              <br />
+              <Link to="/events" className="text-gold">Events</Link>
+              <br />
+              <Link to="/traveling-schedule" className="text-gold">Traveling Schedule</Link>
               <br />
               <Link to="/track" className="text-gold">Track an order</Link>
               <br />

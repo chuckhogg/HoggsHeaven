@@ -15,9 +15,13 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as DeskRouteImport } from './routes/desk'
+import { Route as EventsRouteImport } from './routes/events'
+import { Route as InstructionalVideosRouteImport } from './routes/instructional-videos'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as OurBreedsRouteImport } from './routes/our-breeds'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as TrackRouteImport } from './routes/track'
+import { Route as TravelingScheduleRouteImport } from './routes/traveling-schedule'
 import { Route as OrderIdRouteImport } from './routes/order.$id'
 import { Route as ProductSlugRouteImport } from './routes/product.$slug'
 import { Route as AdminOrdersIdRouteImport } from './routes/admin_.orders.$id'
@@ -53,9 +57,24 @@ const DeskRoute = DeskRouteImport.update({
   path: '/desk',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstructionalVideosRoute = InstructionalVideosRouteImport.update({
+  id: '/instructional-videos',
+  path: '/instructional-videos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OurBreedsRoute = OurBreedsRouteImport.update({
+  id: '/our-breeds',
+  path: '/our-breeds',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopRoute = ShopRouteImport.update({
@@ -66,6 +85,11 @@ const ShopRoute = ShopRouteImport.update({
 const TrackRoute = TrackRouteImport.update({
   id: '/track',
   path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TravelingScheduleRoute = TravelingScheduleRouteImport.update({
+  id: '/traveling-schedule',
+  path: '/traveling-schedule',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrderIdRoute = OrderIdRouteImport.update({
@@ -96,9 +120,13 @@ export interface FileRoutesByFullPath {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/desk': typeof DeskRoute
+  '/events': typeof EventsRoute
+  '/instructional-videos': typeof InstructionalVideosRoute
   '/login': typeof LoginRoute
+  '/our-breeds': typeof OurBreedsRoute
   '/shop': typeof ShopRoute
   '/track': typeof TrackRoute
+  '/traveling-schedule': typeof TravelingScheduleRoute
   '/order/$id': typeof OrderIdRoute
   '/product/$slug': typeof ProductSlugRoute
   '/admin/orders/$id': typeof AdminOrdersIdRoute
@@ -111,9 +139,13 @@ export interface FileRoutesByTo {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/desk': typeof DeskRoute
+  '/events': typeof EventsRoute
+  '/instructional-videos': typeof InstructionalVideosRoute
   '/login': typeof LoginRoute
+  '/our-breeds': typeof OurBreedsRoute
   '/shop': typeof ShopRoute
   '/track': typeof TrackRoute
+  '/traveling-schedule': typeof TravelingScheduleRoute
   '/order/$id': typeof OrderIdRoute
   '/product/$slug': typeof ProductSlugRoute
   '/admin/orders/$id': typeof AdminOrdersIdRoute
@@ -127,9 +159,13 @@ export interface FileRoutesById {
   '/cart': typeof CartRoute
   '/checkout': typeof CheckoutRoute
   '/desk': typeof DeskRoute
+  '/events': typeof EventsRoute
+  '/instructional-videos': typeof InstructionalVideosRoute
   '/login': typeof LoginRoute
+  '/our-breeds': typeof OurBreedsRoute
   '/shop': typeof ShopRoute
   '/track': typeof TrackRoute
+  '/traveling-schedule': typeof TravelingScheduleRoute
   '/order/$id': typeof OrderIdRoute
   '/product/$slug': typeof ProductSlugRoute
   '/admin_/orders/$id': typeof AdminOrdersIdRoute
@@ -144,9 +180,13 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/desk'
+    | '/events'
+    | '/instructional-videos'
     | '/login'
+    | '/our-breeds'
     | '/shop'
     | '/track'
+    | '/traveling-schedule'
     | '/order/$id'
     | '/product/$slug'
     | '/admin/orders/$id'
@@ -159,9 +199,13 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/desk'
+    | '/events'
+    | '/instructional-videos'
     | '/login'
+    | '/our-breeds'
     | '/shop'
     | '/track'
+    | '/traveling-schedule'
     | '/order/$id'
     | '/product/$slug'
     | '/admin/orders/$id'
@@ -174,9 +218,13 @@ export interface FileRouteTypes {
     | '/cart'
     | '/checkout'
     | '/desk'
+    | '/events'
+    | '/instructional-videos'
     | '/login'
+    | '/our-breeds'
     | '/shop'
     | '/track'
+    | '/traveling-schedule'
     | '/order/$id'
     | '/product/$slug'
     | '/admin_/orders/$id'
@@ -190,9 +238,13 @@ export interface RootRouteChildren {
   CartRoute: typeof CartRoute
   CheckoutRoute: typeof CheckoutRoute
   DeskRoute: typeof DeskRoute
+  EventsRoute: typeof EventsRoute
+  InstructionalVideosRoute: typeof InstructionalVideosRoute
   LoginRoute: typeof LoginRoute
+  OurBreedsRoute: typeof OurBreedsRoute
   ShopRoute: typeof ShopRoute
   TrackRoute: typeof TrackRoute
+  TravelingScheduleRoute: typeof TravelingScheduleRoute
   OrderIdRoute: typeof OrderIdRoute
   ProductSlugRoute: typeof ProductSlugRoute
   AdminOrdersIdRoute: typeof AdminOrdersIdRoute
@@ -243,11 +295,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeskRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/instructional-videos': {
+      id: '/instructional-videos'
+      path: '/instructional-videos'
+      fullPath: '/instructional-videos'
+      preLoaderRoute: typeof InstructionalVideosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/our-breeds': {
+      id: '/our-breeds'
+      path: '/our-breeds'
+      fullPath: '/our-breeds'
+      preLoaderRoute: typeof OurBreedsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -262,6 +335,13 @@ declare module '@tanstack/react-router' {
       path: '/track'
       fullPath: '/track'
       preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/traveling-schedule': {
+      id: '/traveling-schedule'
+      path: '/traveling-schedule'
+      fullPath: '/traveling-schedule'
+      preLoaderRoute: typeof TravelingScheduleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/order/$id': {
@@ -302,9 +382,13 @@ const rootRouteChildren: RootRouteChildren = {
   CartRoute: CartRoute,
   CheckoutRoute: CheckoutRoute,
   DeskRoute: DeskRoute,
+  EventsRoute: EventsRoute,
+  InstructionalVideosRoute: InstructionalVideosRoute,
   LoginRoute: LoginRoute,
+  OurBreedsRoute: OurBreedsRoute,
   ShopRoute: ShopRoute,
   TrackRoute: TrackRoute,
+  TravelingScheduleRoute: TravelingScheduleRoute,
   OrderIdRoute: OrderIdRoute,
   ProductSlugRoute: ProductSlugRoute,
   AdminOrdersIdRoute: AdminOrdersIdRoute,
