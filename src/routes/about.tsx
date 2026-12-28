@@ -55,7 +55,10 @@ function AboutPage() {
       </div>
       <section className="mt-12">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <h2 className="text-4xl">Reviews</h2>
+          <div>
+            <h2 className="text-4xl">Reviews</h2>
+            <p className="mt-1 text-sm text-muted">100% recommend · 17 reviews on Facebook</p>
+          </div>
           <a className="font-semibold text-barn" href={FACEBOOK_REVIEWS_URL} target="_blank" rel="noreferrer">
             See all reviews on Facebook
           </a>

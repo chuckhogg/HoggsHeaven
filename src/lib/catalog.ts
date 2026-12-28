@@ -510,8 +510,7 @@ export const products: SeedProduct[] = [
 export const LOGO_URL = "/logo.png";
 
 export const reviews: { name: string; date: string; text: string }[] = [
-  // Copied word for word from https://www.facebook.com/hoggsheaven/reviews/ (100% recommend, 17 reviews).
-  // Facebook only serves the first few reviews without a browser, so the rest are not listed yet.
+  // All 17 reviews, copied word for word from https://www.facebook.com/hoggsheaven/reviews/ (100% recommend, 17 reviews).
   {
     "name": "ZoovTxuj L Yaj",
     "date": "Mar 27, 2026",
@@ -526,5 +525,75 @@ export const reviews: { name: string; date: string; text: string }[] = [
     "name": "Diana Juarez",
     "date": "May 1, 2025",
     "text": "I bought half a dozen BCM from Higgs after someone recommended them to me. She was super friendly and accessible. All 6 of my BCM hatched and are doing great. Would definitely buy again and recommend."
+  },
+  {
+    "name": "Russell Goodlett",
+    "date": "Apr 28, 2025",
+    "text": "Purchased a dozen each of there golden deathlayers and wheaten marans. Had a 90 percent hatch rate on both."
+  },
+  {
+    "name": "Stephanie Soltis",
+    "date": "Feb 23, 2025",
+    "text": "You can tell they really care about their animals. Chuck took the time to talk with me about the chickens and answer all of my questions. I bought 5 perfectly healthy chickens from them. They've been laying everyday for me and are just the sweetest! 10/10 recommend them to anyone."
+  },
+  {
+    "name": "Mandy Mae",
+    "date": "Apr 21, 2024",
+    "text": "I got a dozen fertilized eggs from HHF to incubate and they were all exactly as advertised. These are the cutest, sweetest healthiest little chicks I’ve ever had! Ive got a good mix of Marans and little black Olive eggers with black feet and black foot feathers and little fluffy cheeks (I can’t tell yet if they’re going to turn into beards). They are all so curious and very healthy. Very pleasant and prompt transaction. I would recommend this business to anybody!"
+  },
+  {
+    "name": "Lauren Altomare",
+    "date": "Apr 11, 2024",
+    "text": "We had a dozen eggs shipped to SW Louisiana and everything went great! The eggs arrived sooner then the egg-pected delivery date. The box was taped up well with stickers indicating to the post office what was inside(who knows if they actually care but it's the trying that counts!) and each egg was nestled individually in some THICK foam with a good layer on top as the \"lid\". We had no eggs crack during shipment! ❤️ They were packed perfectly. Chuck went ahead and sent me some great information about how to handle shipped eggs, letting them rest, checking for detached air cells, and what to do if you see some. Overall 10/10! I would strongly recommend them if you are looking for hatching eggs."
+  },
+  {
+    "name": "Kristen Howard",
+    "date": "Mar 14, 2024",
+    "text": "I picked up 25 black Bresse chicks from Angela a week ago and all of them are very healthy and strong. I’m new to the breed and she’s here for any questions or concerns I have, I highly recommend Hogg’s Heaven Farm."
+  },
+  {
+    "name": "Nancy Runyon",
+    "date": "Jun 11, 2023",
+    "text": "I purchased 9 Black Copper Marans eggs to put under my broodie Brahma hen. All 9 eggs hatched and the chicks are doing great.  100% hatch rate is awesome.  Very fertile eggs. Also great people to work with. Highly recommend them."
+  },
+  {
+    "name": "Courtney Ballard",
+    "date": "May 29, 2023",
+    "text": "My 5 chickens i got 2 years ago are healthy and productive and also incredibly sweet and friendly 🙂 I also got my sweet pup from them over a year ago. Karakachans are my favorite LGD breed for our farm. Our boy is healthy, loving and always ready to protect his flock."
+  },
+  {
+    "name": "Destiny Durand",
+    "date": "Mar 25, 2023",
+    "text": "We had a wonderful experience with this farm! Pre-ordered some chicks months in advance and the owner emailed me monthly with updates without me having to ask, was super kind, and very easy to work with. The chicks I got appear to be super healthy and quality birds. We are excited to watch them grow!"
+  },
+  {
+    "name": "Heather Drake",
+    "date": "Aug 21, 2022",
+    "text": "Beautiful blue ameracauna rooster we got! These pictures don’t do him Justice. Just wanted to thank you all for being so easy to work with, and for the beautiful breeds."
+  },
+  {
+    "name": "Patrick Zamalloa",
+    "date": "Jul 13, 2022",
+    "text": "The best people to do business with. I always wanted lavender orphington and maran chickens and they provided me with the best customer service.  Bought fertile lavender eggs and perfect hatch rate. I highly recommend this page and farm very nice people"
+  },
+  {
+    "name": "Ahmia Black",
+    "date": "Oct 15, 2021",
+    "text": "It is incredibly hard to find pullets off heat.  I got two beautiful Ameraucanas from Angela and her husband when they were in town and got several gorgeous lavender orphs.  they are are gorgeous, healthy and off heat, but what I was most excited about is how friendly everyone is.  my Ameraucana was already a few months old when I got her but she is more friendly than some I hand raised as chicks.  One will even sit on my shoulder.   I can't wait for eggs from my girls."
+  },
+  {
+    "name": "Jeni Strednak",
+    "date": "May 16, 2021",
+    "text": "I bought the most conformationally beautiful lavender Orpingtons and Ameracaunas from Hogg’s Heaven Farm.  They’re strong and pretty and perfect!  The barnyard mixes are funny and sweet, too.  Everybody is really healthy.  I’ll definitely be back for more."
+  },
+  {
+    "name": "Kim N Lee",
+    "date": "Apr 18, 2021",
+    "text": "Absolutely the nicest, most honest and caring breeders and people that I have ever met!  gorgeous, beautiful, high quality birds at extremely reasonable prices!"
+  },
+  {
+    "name": "Franci Middleton",
+    "date": "Jul 30, 2020",
+    "text": "Such friendly people! transaction was so pleasant and my family already love our beautiful Black Copper Marans! We would definitely recommend this hatchery!"
   }
 ];
