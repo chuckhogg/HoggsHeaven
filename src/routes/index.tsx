@@ -3,11 +3,14 @@ import { reviews } from "@/lib/catalog";
 import { ProductCard } from "@/components/product-card";
 import { Shell } from "@/components/shell";
 import { useCatalog } from "@/lib/use-catalog";
+import { isPublicListing } from "@/lib/storefront-visibility";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
-  const { products, ready } = useCatalog();
+  const catalog = useCatalog();
+  const products = catalog.products.filter((product) => isPublicListing(product.slug));
+  const ready = catalog.ready;
   const featured = products.filter((product) => /ayam|bresse|maran|death|pita/i.test(product.name)).slice(0, 6);
   const shown = featured.length > 0 ? featured : products.slice(0, 6);
   const hero = [
@@ -22,7 +25,7 @@ function Home() {
           <p className="text-xs font-semibold uppercase tracking-widest text-barn">Shelby County hatchery</p>
           <h1 className="mt-2 text-5xl md:text-6xl">Rare birds. Real farm.</h1>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Hatching eggs and chicks from Hogg's Heaven. Ayam Cemani, Bresse, Black Copper Marans, Wheaten Marans, Gold Deathlayers, and Pita Pintas.
+            Hatching eggs and chicks from Hogg's Heaven. Gold Deathlayers, Bresse, Ayam Cemani, French Wheaten Marans, and Black Copper Marans.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to="/shop" search={{ f: "all" }} className="inline-flex min-h-11 items-center rounded-full bg-barn px-5 font-semibold text-paper">
@@ -47,7 +50,7 @@ function Home() {
       </section>
       <section className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          ["23", "listings from the farm store"],
+          ["5", "breeds coming Spring 2027"],
           ["100%", "of published reviews recommend"],
           ["5 acres", "Shelby County, Kentucky"],
           ["Pickup", "or shipped by USPS and UPS"],

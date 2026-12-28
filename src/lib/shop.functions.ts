@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { IS_STORE_CLOSED, STORE_CLOSED_MESSAGE } from "@/lib/store-season";
 import { authMiddleware } from "@/lib/auth/middleware";
 import type { Product } from "@/lib/catalog";
 import {
@@ -228,6 +229,8 @@ export const placeShopOrder = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     await noStore();
+    // Public checkout only. The admin desk creates orders through createOrder.
+    if (IS_STORE_CLOSED) throw new Error(STORE_CLOSED_MESSAGE);
     if (!data.name || !data.email.includes("@") || !data.phone) throw new Error("Name, email, and phone are required.");
     if (data.items.length === 0) throw new Error("The cart is empty.");
     const sql = await db();

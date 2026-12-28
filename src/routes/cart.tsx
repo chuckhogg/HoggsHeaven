@@ -2,6 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/shell";
 import { cartTotals, hydrateFarm, money, removeLine, setQty, useFarm } from "@/lib/farm-store";
+import { IS_STORE_CLOSED, STORE_CLOSED_UNTIL } from "@/lib/store-season";
+import { SeasonClosedNotice } from "@/components/season-closed-notice";
 
 export const Route = createFileRoute("/cart")({ component: CartPage });
 
@@ -16,6 +18,7 @@ function CartPage() {
   return (
     <Shell>
       <h1 className="text-4xl">Cart</h1>
+      {IS_STORE_CLOSED ? <div className="mt-4"><SeasonClosedNotice compact /></div> : null}
       {!ready ? <p className="mt-4 text-muted">Loading cart…</p> : null}
       {ready && farm.cart.length === 0 ? (
         <div className="mt-6">
@@ -52,7 +55,19 @@ function CartPage() {
           <strong>{money(totals.sub)}</strong>
         </div>
       ) : null}
-      {farm.cart.length > 0 ? (
+      {farm.cart.length > 0 && IS_STORE_CLOSED ? (
+        <div className="mt-6">
+          <SeasonClosedNotice compact />
+          <button
+            type="button"
+            disabled
+            className="mt-4 inline-flex min-h-11 items-center rounded-full bg-barn px-5 font-semibold text-paper opacity-50"
+          >
+            Checkout closed until {STORE_CLOSED_UNTIL}
+          </button>
+        </div>
+      ) : null}
+      {farm.cart.length > 0 && !IS_STORE_CLOSED ? (
         <Link to="/checkout" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-barn px-5 font-semibold text-paper">
           Checkout
         </Link>

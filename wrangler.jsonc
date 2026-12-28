@@ -1,8 +1,9 @@
-// Cloudflare Pages config for the dev site at https://dev.hoggsheaven.farm.
+// Cloudflare Pages config for the store (hoggsheaven.farm, plus the dev.hoggsheaven.farm preview).
 // Vercel config (vercel.json) is untouched; this file only matters to wrangler.
 //
 // Build and deploy (Node 22+):
-//   NITRO_PRESET=cloudflare-pages SITE_NOINDEX=true node scripts/with-app-env.mjs vite build
+//   NITRO_PRESET=cloudflare-pages node scripts/with-app-env.mjs vite build
+//   (omit SITE_NOINDEX for the live store; preview hosts get noindex from server middleware)
 //   wrangler pages deploy dist --project-name hoggsheaven --branch dev-preview
 //
 // Secrets live only in Cloudflare (`wrangler pages secret put <NAME> --project-name hoggsheaven`):
@@ -15,7 +16,7 @@
   "vars": {
     // Deployed mode: email/password sign-up is refused and the desk needs FARM_OWNER_EMAILS.
     "NODE_ENV": "production",
-    "BETTER_AUTH_URL": "https://dev.hoggsheaven.farm",
+    "BETTER_AUTH_URL": "https://hoggsheaven.farm",
     "FARM_OWNER_EMAILS": "chuckhogg@gmail.com"
   }
 }

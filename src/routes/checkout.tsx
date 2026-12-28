@@ -5,6 +5,8 @@ import { cartTotals, clearCart, hydrateFarm, money, saveReceipt, useFarm } from 
 import { placeShopOrder } from "@/lib/shop.functions";
 import { cartShipping, parseCategory } from "@/lib/shipping";
 import { useCatalog } from "@/lib/use-catalog";
+import { IS_STORE_CLOSED, STORE_CLOSED_MESSAGE, STORE_CLOSED_UNTIL } from "@/lib/store-season";
+import { SeasonClosedNotice } from "@/components/season-closed-notice";
 
 export const Route = createFileRoute("/checkout")({ component: CheckoutPage });
 
@@ -48,6 +50,10 @@ function CheckoutPage() {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (IS_STORE_CLOSED) {
+      setError(STORE_CLOSED_MESSAGE);
+      return;
+    }
     const data = new FormData(event.currentTarget);
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
@@ -90,6 +96,7 @@ function CheckoutPage() {
         <form className="rounded-card border border-line bg-paper p-5" onSubmit={onSubmit}>
           <p className="text-xs font-semibold uppercase tracking-widest text-barn">Checkout</p>
           <h1 className="mt-1 text-4xl">Pickup and shipping</h1>
+          {IS_STORE_CLOSED ? <div className="mt-3"><SeasonClosedNotice compact /></div> : null}
           <p className="mt-3 rounded-xl bg-note-bg p-3 text-sm text-note">
             This page never asks for a card number, expiration date, or security code. Pay at the farm, or we will invoice you. Card charges stay on Stripe or Square, then the farm marks the order paid.
           </p>
@@ -148,8 +155,8 @@ function CheckoutPage() {
           <label className="mt-3 block text-sm font-semibold" htmlFor="note">Note for the farm</label>
           <textarea id="note" name="note" rows={3} className="mt-1 w-full rounded-xl border border-line bg-cream px-3 py-3" placeholder="Pickup day or hatch questions" />
           {error ? <p className="mt-3 rounded-xl bg-note-bg p-3 text-sm text-note">{error}</p> : null}
-          <button type="submit" disabled={pending} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-barn px-5 font-semibold text-paper disabled:opacity-60">
-            {pending ? "Placing order…" : "Place order"}
+          <button type="submit" disabled={pending || IS_STORE_CLOSED} className="mt-4 inline-flex min-h-11 items-center rounded-full bg-barn px-5 font-semibold text-paper disabled:opacity-60">
+            {IS_STORE_CLOSED ? `Closed until ${STORE_CLOSED_UNTIL}` : pending ? "Placing order…" : "Place order"}
           </button>
         </form>
         <aside className="rounded-card border border-line bg-paper p-5">

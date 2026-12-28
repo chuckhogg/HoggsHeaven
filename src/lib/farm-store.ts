@@ -1,3 +1,4 @@
+import { IS_STORE_CLOSED } from "@/lib/store-season";
 import { useSyncExternalStore } from "react";
 
 export type CartItem = {
@@ -119,6 +120,7 @@ export function fulfillmentLabel(order: Pick<Order, "method" | "shippingMethod">
 }
 
 export function addToCart(item: Omit<CartItem, "key">) {
+  if (IS_STORE_CLOSED) return;
   const key = `${item.slug}:${item.variantId}`;
   const existing = state.cart.find((line) => line.key === key);
   const cart = existing

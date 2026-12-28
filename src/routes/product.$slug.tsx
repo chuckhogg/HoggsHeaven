@@ -4,6 +4,11 @@ import { addToCart, money } from "@/lib/farm-store";
 import { useCatalog } from "@/lib/use-catalog";
 import { Shell } from "@/components/shell";
 import { categoryLabel, isOffered } from "@/lib/shipping";
+import { IS_STORE_CLOSED, STORE_CLOSED_UNTIL } from "@/lib/store-season";
+import { SeasonClosedNotice } from "@/components/season-closed-notice";
+import { BreedDescription } from "@/components/breed-description";
+import { listingCopy } from "@/lib/breed-copy";
+import { isPublicListing } from "@/lib/storefront-visibility";
 
 export const Route = createFileRoute("/product/$slug")({ component: ProductPage });
 
@@ -21,7 +26,7 @@ function ProductPage() {
   if (!ready) {
     return <Shell><p className="text-muted">Loading the listing…</p></Shell>;
   }
-  if (!product || !first) {
+  if (!product || !first || !isPublicListing(product.slug)) {
     return (
       <Shell>
         <h1 className="text-4xl">Listing not found</h1>
@@ -75,11 +80,13 @@ function ProductPage() {
             <strong>{qty}</strong>
             <button type="button" className="size-11 rounded-full border border-line bg-paper" onClick={() => setQty((n) => n + 1)} aria-label="Increase quantity">+</button>
           </div>
+          {IS_STORE_CLOSED ? <div className="mt-4"><SeasonClosedNotice compact /></div> : null}
           <button
             type="button"
-            disabled={sold}
+            disabled={sold || IS_STORE_CLOSED}
             className="mt-4 inline-flex min-h-11 items-center rounded-full bg-barn px-5 font-semibold text-paper disabled:opacity-50"
             onClick={() => {
+              if (IS_STORE_CLOSED) return;
               addToCart({
                 slug: product.slug,
                 variantId: variant.id,
@@ -94,7 +101,7 @@ function ProductPage() {
               navigate({ to: "/cart" });
             }}
           >
-            {sold ? "Sold out" : "Add to cart"}
+            {IS_STORE_CLOSED ? `Closed until ${STORE_CLOSED_UNTIL}` : sold ? "Sold out" : "Add to cart"}
           </button>
           <div className="mt-6 rounded-xl border border-line bg-paper p-3 text-sm" data-testid="ships-by">
             <p className="font-semibold">Pickup and shipping</p>
@@ -106,7 +113,16 @@ function ProductPage() {
             </ul>
             {shipsBy.length === 0 ? <p className="mt-1 text-muted">Shipping isn't available for this listing yet. Email <a className="text-barn" href="mailto:farm@hoggs.org">farm@hoggs.org</a> to ask.</p> : null}
           </div>
-          <p className="mt-6 whitespace-pre-wrap text-muted">{product.description}</p>
+        </div>
+      </div>
+      <div className="mt-8 rounded-card border border-line bg-paper p-5 md:p-7">
+        <h2 className="text-2xl">About this breed</h2>
+        <div className="mt-4">
+          {listingCopy[product.slug] ? (
+            <BreedDescription copy={listingCopy[product.slug]} />
+          ) : (
+            <p className="max-w-prose whitespace-pre-wrap leading-7 text-muted">{product.description}</p>
+          )}
         </div>
       </div>
     </Shell>

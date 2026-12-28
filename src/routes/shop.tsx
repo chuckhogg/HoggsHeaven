@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ProductCard } from "@/components/product-card";
 import { Shell } from "@/components/shell";
 import { useCatalog } from "@/lib/use-catalog";
+import { isPublicListing } from "@/lib/storefront-visibility";
 
 type Filter = "all" | "eggs" | "birds" | "sale";
 
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/shop")({
 function ShopPage() {
   const { f } = Route.useSearch();
   const { products, ready, error } = useCatalog();
-  const items = products.filter((product) => {
+  const items = products.filter((product) => isPublicListing(product.slug)).filter((product) => {
     if (f === "eggs" || f === "birds") return product.kind === f;
     if (f === "sale") return product.variants.some((variant) => variant.compare);
     return true;

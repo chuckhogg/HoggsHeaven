@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Mail, Menu, ShoppingBag, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { SeasonClosedNotice } from "@/components/season-closed-notice";
 import { LOGO_URL } from "@/lib/catalog";
 import { cartCount, hydrateFarm, useFarm } from "@/lib/farm-store";
 
@@ -78,6 +79,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </nav>
         ) : null}
       </header>
+      {path.startsWith("/admin") ? null : <SeasonClosedNotice />}
       <main className="mx-auto w-full max-w-6xl px-4 py-8">{children}</main>
       <footer className="bg-ink text-cream">
         <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-3">
